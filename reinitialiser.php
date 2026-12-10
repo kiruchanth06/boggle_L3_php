@@ -43,9 +43,19 @@ if ($ligne && $_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php if ($message): ?><p style="color:red"><?= htmlspecialchars($message) ?></p><?php endif; ?>
   <form method="post">
     <input type="hidden" name="token" value="<?= htmlspecialchars($token) ?>">
-    <input name="mdp" type="password" placeholder="nouveau mot de passe" required>
-    <input name="confirmation" type="password" placeholder="confirmation" required>
-    <button>Changer le mot de passe</button>
+    <p><input name="mdp" type="password" placeholder="nouveau mot de passe" required></p>
+    <p><input name="confirmation" type="password" placeholder="confirmation" required></p>
+    <p><label><input type="checkbox" id="voir"> Afficher les mots de passe</label></p>
+    <p><button>Changer le mot de passe</button></p>
   </form>
+  <script>
+  document.getElementById('voir').addEventListener('change', function () {
+    var type = this.checked ? 'text' : 'password';
+    document.querySelectorAll('input[name="mdp"], input[name="confirmation"]').forEach(function (champ) {
+      champ.type = type;
+    });
+  });
+  </script>
 <?php endif; ?>
+<p><a href="connexion.php">Retour à la connexion</a> · <a href="index.php">Retour à l'accueil</a></p>
 </body></html>
