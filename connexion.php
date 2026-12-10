@@ -25,9 +25,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <h1>Connexion</h1>
 <?php if ($erreur): ?><p style="color:red"><?= htmlspecialchars($erreur) ?></p><?php endif; ?>
 <form method="post">
-  <input name="pseudo" placeholder="pseudo" required>
-  <input name="mdp" type="password" placeholder="mot de passe" required>
-  <button>Se connecter</button>
+  <p><input name="pseudo" placeholder="pseudo" required></p>
+  <p><input name="mdp" type="password" placeholder="mot de passe" required></p>
+  <p><label><input type="checkbox" id="voir"> Afficher le mot de passe</label></p>
+  <p><button>Se connecter</button></p>
 </form>
-<p><a href="inscription.php">Créer un compte</a></p>
+<p><a href="mot_de_passe_oublie.php">Mot de passe oublié ?</a></p>
+<p>Pas encore de compte ? <a href="inscription.php">Créer un compte</a></p>
+<p><a href="index.php">Retour à l'accueil</a></p>
+<script>
+document.getElementById('voir').addEventListener('change', function () {
+  document.querySelector('input[name="mdp"]').type = this.checked ? 'text' : 'password';
+});
+</script>
 </body></html>
