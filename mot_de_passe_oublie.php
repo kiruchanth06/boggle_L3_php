@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/bd.php';
+require __DIR__ . '/relais.php';
 use PHPMailer\PHPMailer\PHPMailer;
 
 $message = '';
@@ -22,20 +23,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $base = getenv('APP_URL') ?: 'http://localhost:8000';
                 $lien = $base . '/reinitialiser.php?token=' . $token;
 
-                $mail = new PHPMailer(true);
-                $mail->isSMTP();
-                $mail->Host       = 'partage.univ-eiffel.fr';
-                $mail->SMTPAuth   = true;
-                $mail->Username   = getenv('SMTP_USER');
-                $mail->Password   = getenv('SMTP_PASS');
-                $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-                $mail->Port       = 465;
-                $mail->CharSet    = 'UTF-8';
-                $mail->setFrom(getenv('SMTP_USER'), 'Boggle');
-                $mail->addAddress($email);
-                $mail->Subject = 'Réinitialisation de votre mot de passe';
-                $mail->Body    = "Pour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n" . $lien;
-                $mail->send();
+                if (getenv('RELAY_API_KEY')) {
+                    // En ligne : API relais de l'enseignant
+                    envoyer_via_relais($email, $lien);
+                } else {
+                    // En local : PHPMailer avec le SMTP de l'université
+                    $mail = new PHPMailer(true);
+                    $mail->isSMTP();
+                    $mail->Host       = 'partage.univ-eiffel.fr';
+                    $mail->SMTPAuth   = true;
+                    $mail->Username   = getenv('SMTP_USER');
+                    $mail->Password   = getenv('SMTP_PASS');
+                    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+                    $mail->Port       = 465;
+                    $mail->CharSet    = 'UTF-8';
+                    $mail->setFrom(getenv('SMTP_USER'), 'Boggle');
+                    $mail->addAddress($email);
+                    $mail->Subject = 'Réinitialisation de votre mot de passe';
+                    $mail->Body    = "Pour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n" . $lien;
+                    $mail->send();
+                }
             }
         } catch (Throwable $e) {
             error_log('Mot de passe oublié : ' . $e->getMessage());
