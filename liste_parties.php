@@ -12,7 +12,7 @@ $sql = "SELECT id,
                donnees->>'grille' AS grille,
                (donnees->'scores'->>:p2)::int AS score
         FROM partie
-        WHERE donnees->'joueurs' @> to_jsonb(CAST(:p1 AS text))
+        WHERE donnees @> jsonb_build_object('joueurs', jsonb_build_array(CAST(:p1 AS text)))
         ORDER BY id";
 $st = $pdo->prepare($sql);
 $st->execute(['p1' => $pseudo, 'p2' => $pseudo]);
