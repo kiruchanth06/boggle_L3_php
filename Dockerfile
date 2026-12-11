@@ -8,4 +8,5 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction
 COPY . .
+COPY php-prod.ini /usr/local/etc/php/conf.d/prod.ini
 CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-10000} -t /app"]
