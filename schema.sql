@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 2stLaeesk0usb6LGl8wPsYnb44hEfNUE7FacQltbLHvEUj790UDiP4vRQLvSJBD
+\restrict 3uWJeMt7UfiOO3bJwSQeuIKyeCZdIQAtxCgrag20ISwqyLb7EIu2YBgNzMmcOzC
 
 -- Dumped from database version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
 -- Dumped by pg_dump version 18.7 (Ubuntu 18.7-0ubuntu0.26.04.1)
@@ -209,6 +209,20 @@ CREATE INDEX idx_partie_donnees ON public.partie USING gin (donnees jsonb_path_o
 
 
 --
+-- Name: idx_utilisateur_email_lower; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX idx_utilisateur_email_lower ON public.utilisateur USING btree (lower((email)::text));
+
+
+--
+-- Name: idx_utilisateur_pseudo_lower; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX idx_utilisateur_pseudo_lower ON public.utilisateur USING btree (lower((pseudo)::text));
+
+
+--
 -- Name: reinitialisation_mdp reinitialisation_mdp_utilisateur_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -220,5 +234,5 @@ ALTER TABLE ONLY public.reinitialisation_mdp
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 2stLaeesk0usb6LGl8wPsYnb44hEfNUE7FacQltbLHvEUj790UDiP4vRQLvSJBD
+\unrestrict 3uWJeMt7UfiOO3bJwSQeuIKyeCZdIQAtxCgrag20ISwqyLb7EIu2YBgNzMmcOzC
 
